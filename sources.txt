@@ -1,0 +1,9 @@
+src/main/java/com/pdv/api/repository/ProductRepository.java
+src/main/java/com/pdv/api/repository/SaleRepository.java
+src/main/java/com/pdv/api/controller/SaleController.java
+src/main/java/com/pdv/api/controller/ProductController.java
+src/main/java/com/pdv/api/model/Product.java
+src/main/java/com/pdv/api/model/Sale.java
+src/main/java/com/pdv/api/model/SaleItem.java
+src/main/java/com/pdv/api/PdvApplication.java
+src/main/java/com/pdv/api/config/CorsConfig.java
