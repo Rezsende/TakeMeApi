@@ -37,15 +37,10 @@ public class SaleController {
         if (sale.getItems() != null) {
             for (var item : sale.getItems()) {
                 item.setSale(sale);
-                // Buscar preço atual do produto se necessário, mas vamos confiar no front por
-                // enquanto ou validar
-                // Para MVP, assumimos que o item vem com product_id
-                var product = productRepository.findById(item.getProduct().getId()).orElseThrow();
 
-                // Setar preço do momento (snapshot)
+                var product = productRepository.findById(item.getProduct().getId()).orElseThrow();
                 item.setPrice(product.getPrice());
 
-                // Baixar estoque
                 product.setStock(product.getStock() - item.getQuantity());
                 productRepository.save(product);
 
