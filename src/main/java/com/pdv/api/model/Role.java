@@ -19,7 +19,7 @@ public class Role implements GrantedAuthority {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String name; // ADMIN, MASTER, USER
+    private String name;
 
     @Override
     public String getAuthority() {

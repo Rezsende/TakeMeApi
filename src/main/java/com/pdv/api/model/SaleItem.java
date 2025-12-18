@@ -29,7 +29,7 @@ public class SaleItem {
 
     private Integer quantity;
 
-    private BigDecimal price; // Preço no momento da venda
+    private BigDecimal price;
 
     private BigDecimal discount;
 }
