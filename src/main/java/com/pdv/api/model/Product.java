@@ -35,4 +35,8 @@ public class Product {
 
     @Column(name = "max_discount")
     private BigDecimal maxDiscount;
+
+    @ManyToOne
+    @JoinColumn(name = "company_id")
+    private Company company;
 }

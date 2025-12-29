@@ -42,7 +42,11 @@ public class Company {
     public String cep;
     @Column(length = 2)
     public String state;
+
     @OneToMany(mappedBy = "company")
     private List<User> users;
+
+    @OneToMany(mappedBy = "company", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Product> products;
 
 }
