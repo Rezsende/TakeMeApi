@@ -4,17 +4,51 @@ import com.pdv.api.dto.request.company.CompanyRequest;
 import com.pdv.api.dto.request.company.CompanyResponse;
 import com.pdv.api.dto.request.company.CompanyResponseheader;
 import com.pdv.api.model.Company;
+import com.pdv.api.model.User;
 import com.pdv.api.repository.CompanyRepository;
+import com.pdv.api.repository.UserRepository;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 @Service
 public class CompanyService {
     private final CompanyRepository companyRepository;
+    private final UserRepository userRepository;
 
-    public  CompanyService(CompanyRepository companyRepository){
+    public  CompanyService(CompanyRepository companyRepository, UserRepository userRepository){
         this.companyRepository = companyRepository;
+        this.userRepository = userRepository;
     }
+
+
+    public CompanyResponseheader companyDataByUser(String email) {
+
+        User user = userRepository.findUserByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+
+        Company company = user.getCompany();
+
+        return new CompanyResponseheader(
+                company.getId(),
+                company.getEmail(),
+                company.getPhone(),
+                company.getResponsible_name(),
+                company.getCpf(),
+                company.getCnpj(),
+                company.getSocial_reason(),
+                company.getFantasy(),
+                company.getStatus(),
+                company.getAddress(),
+                company.getRoad(),
+                company.getNumber_house(),
+                company.getNeighborhood(),
+                company.getCep(),
+                company.getState()
+        );
+    }
+
+
 
     public CompanyResponseheader companyData(Long id) {
 

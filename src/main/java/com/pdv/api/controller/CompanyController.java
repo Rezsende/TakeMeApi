@@ -5,6 +5,10 @@ import com.pdv.api.dto.request.company.CompanyResponse;
 import com.pdv.api.dto.request.company.CompanyResponseheader;
 import com.pdv.api.dto.response.RegisterUserResponse;
 import com.pdv.api.service.CompanyService;
+
+import org.springframework.security.core.Authentication;
+
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -27,6 +31,18 @@ public class CompanyController {
 
         return ResponseEntity.ok(response);
     }
+
+    @GetMapping("/me")
+    public ResponseEntity<CompanyResponseheader> companyHeader(Authentication authentication) {
+
+        // pega o email do usuário logado
+        String email = authentication.getName();
+
+        CompanyResponseheader response = companyService.companyDataByUser(email);
+
+        return ResponseEntity.ok(response);
+    }
+
 
 
 

@@ -44,4 +44,5 @@ public class Company {
     public String state;
     @OneToMany(mappedBy = "company")
     private List<User> users;
+
 }
