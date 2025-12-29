@@ -24,6 +24,9 @@ public class Product {
     @Column(nullable = false)
     private BigDecimal price;
 
+    @Column(name = "price_purchase")
+    private BigDecimal pricePurchase;
+
     private String category;
 
     private Integer stock;

@@ -2,8 +2,10 @@ package com.pdv.api.service;
 
 import com.pdv.api.dto.request.company.CompanyRequest;
 import com.pdv.api.dto.request.company.CompanyResponse;
+import com.pdv.api.dto.request.company.CompanyResponseheader;
 import com.pdv.api.model.Company;
 import com.pdv.api.repository.CompanyRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -13,6 +15,32 @@ public class CompanyService {
     public  CompanyService(CompanyRepository companyRepository){
         this.companyRepository = companyRepository;
     }
+
+    public CompanyResponseheader companyData(Long id) {
+
+        Company company = companyRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Empresa não encontrada"));
+
+        return new CompanyResponseheader(
+                company.getId(),
+                company.getEmail(),
+                company.getPhone(),
+                company.getResponsible_name(),
+                company.getCpf(),
+                company.getCnpj(),
+                company.getSocial_reason(),
+                company.getFantasy(),
+                company.getStatus(),
+                company.getAddress(),
+                company.getRoad(),
+                company.getNumber_house(),
+                company.getNeighborhood(),
+                company.getCep(),
+                company.getState()
+        );
+    }
+
+
 
     public CompanyResponse CreateCompany(CompanyRequest request){
 
