@@ -1,18 +1,33 @@
 package com.pdv.api.controller;
 
+import com.pdv.api.model.Company;
 import com.pdv.api.model.Product;
+import com.pdv.api.model.User;
+import com.pdv.api.repository.CompanyRepository;
 import com.pdv.api.repository.ProductRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.pdv.api.repository.UserRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/products")
 public class ProductController {
 
-    @Autowired
-    private ProductRepository productRepository;
+
+    private final ProductRepository productRepository;
+    private final CompanyRepository companyRepository;
+    private final UserRepository userRepository;
+
+    public ProductController(ProductRepository productRepository, CompanyRepository companyRepository, UserRepository userRepository){
+        this.productRepository = productRepository;
+        this.companyRepository = companyRepository;
+        this.userRepository = userRepository;
+    }
 
     @GetMapping
     public List<Product> getAllProducts() {
@@ -26,10 +41,41 @@ public class ProductController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @PostMapping
-    public Product createProduct(@RequestBody Product product) {
+
+
+    @PostMapping("/company/{companyId}")
+    public Product createProduct(
+            @PathVariable Long companyId,
+            @RequestBody Product product,
+            Authentication authentication
+    ) {
+        String email = authentication.getName();
+
+        // pegar user logado via Optional
+        User user = userRepository.findUserByEmail(email)
+                .orElseThrow(() ->
+                        new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuário não encontrado"));
+
+        Long loggedCompanyId = user.getCompany().getId();
+
+        // impedir que usuário crie produto em outra empresa
+        if (!loggedCompanyId.equals(companyId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Você não tem permissão para criar produtos nessa empresa"
+            );
+        }
+
+        Company company = companyRepository.findById(companyId)
+                .orElseThrow(() ->
+                        new ResponseStatusException(HttpStatus.NOT_FOUND, "Empresa não encontrada"));
+
+        product.setCompany(company);
+
         return productRepository.save(product);
     }
+
+
 
     @PutMapping("/{id}")
     public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product productDetails) {

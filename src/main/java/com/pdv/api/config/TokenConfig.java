@@ -17,6 +17,7 @@ public class TokenConfig {
         Algorithm algorithm = Algorithm.HMAC256(secret);
         return JWT.create()
                 .withClaim("userId", user.getId())
+                .withClaim("company_id", user.getCompany().getId())
                 .withSubject(user.getEmail())
                 .withClaim("roles", user.getRoles().stream().map(Role::getName).toList())
                 .withExpiresAt(Instant.now().plusSeconds(86400))
