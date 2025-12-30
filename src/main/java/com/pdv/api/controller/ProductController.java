@@ -1,5 +1,6 @@
 package com.pdv.api.controller;
 
+import com.pdv.api.dto.response.products.ProductListResponse;
 import com.pdv.api.model.Company;
 import com.pdv.api.model.Product;
 import com.pdv.api.model.User;
@@ -44,7 +45,7 @@ public class ProductController {
 
 
     @PostMapping("/company/{companyId}")
-    public Product createProduct(
+    public  ResponseEntity<ProductListResponse> createProduct(
             @PathVariable Long companyId,
             @RequestBody Product product,
             Authentication authentication
@@ -72,7 +73,19 @@ public class ProductController {
 
         product.setCompany(company);
 
-        return productRepository.save(product);
+        Product savedProduct = productRepository.save(product);
+
+        ProductListResponse response = new ProductListResponse(
+                savedProduct.getId(),
+                savedProduct.getName(),
+                savedProduct.getBarcode(),
+                "Produto criado com sucesso!"
+
+
+        );
+
+        return ResponseEntity.ok(response);
+
     }
 
 

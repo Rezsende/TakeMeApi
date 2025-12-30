@@ -14,6 +14,17 @@ public class TokenConfig {
     private String secret = "secret";
 
     public String generateToken(User user) {
+        if (user == null) {
+            throw new RuntimeException("Usuário não encontrado.");
+        }
+
+        if (user.getCompany() == null) {
+            throw new RuntimeException("Usuário não possui empresa associada.");
+        }
+
+        if (user.getCompany().getId() == null) {
+            throw new RuntimeException("Empresa do usuário não possui ID.");
+        }
         Algorithm algorithm = Algorithm.HMAC256(secret);
         return JWT.create()
                 .withClaim("userId", user.getId())
