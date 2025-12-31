@@ -7,8 +7,6 @@ import com.pdv.api.model.Company;
 import com.pdv.api.model.User;
 import com.pdv.api.repository.CompanyRepository;
 import com.pdv.api.repository.UserRepository;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,11 +14,10 @@ public class CompanyService {
     private final CompanyRepository companyRepository;
     private final UserRepository userRepository;
 
-    public  CompanyService(CompanyRepository companyRepository, UserRepository userRepository){
+    public CompanyService(CompanyRepository companyRepository, UserRepository userRepository) {
         this.companyRepository = companyRepository;
         this.userRepository = userRepository;
     }
-
 
     public CompanyResponseheader companyDataByUser(String email) {
 
@@ -44,11 +41,8 @@ public class CompanyService {
                 company.getNumber_house(),
                 company.getNeighborhood(),
                 company.getCep(),
-                company.getState()
-        );
+                company.getState());
     }
-
-
 
     public CompanyResponseheader companyData(Long id) {
 
@@ -70,13 +64,10 @@ public class CompanyService {
                 company.getNumber_house(),
                 company.getNeighborhood(),
                 company.getCep(),
-                company.getState()
-        );
+                company.getState());
     }
 
-
-
-    public CompanyResponse CreateCompany(CompanyRequest request){
+    public CompanyResponse CreateCompany(CompanyRequest request) {
 
         Company company = new Company();
 
@@ -101,8 +92,7 @@ public class CompanyService {
                 company.getId(),
                 company.getFantasy(),
                 company.getSocial_reason(),
-                company.getEmail()
-        );
+                company.getEmail());
 
     }
 }

@@ -1,12 +1,15 @@
 package com.pdv.api.controller;
 
 import com.pdv.api.dto.response.products.ProductListResponse;
+import com.pdv.api.dto.response.products.productListTable;
 import com.pdv.api.model.Company;
 import com.pdv.api.model.Product;
 import com.pdv.api.model.User;
 import com.pdv.api.repository.CompanyRepository;
 import com.pdv.api.repository.ProductRepository;
 import com.pdv.api.repository.UserRepository;
+import com.pdv.api.service.ProdutoService;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -19,20 +22,26 @@ import java.util.List;
 @RequestMapping("/api/products")
 public class ProductController {
 
-
     private final ProductRepository productRepository;
     private final CompanyRepository companyRepository;
     private final UserRepository userRepository;
+    private final ProdutoService produtoService;
 
-    public ProductController(ProductRepository productRepository, CompanyRepository companyRepository, UserRepository userRepository){
+    public ProductController(
+            ProdutoService produtoService,
+            ProductRepository productRepository,
+            CompanyRepository companyRepository,
+            UserRepository userRepository) {
         this.productRepository = productRepository;
         this.companyRepository = companyRepository;
         this.userRepository = userRepository;
+        this.produtoService = produtoService;
     }
 
-    @GetMapping
-    public List<Product> getAllProducts() {
-        return productRepository.findAll();
+    @GetMapping("/products-to-company")
+    public ResponseEntity<List<productListTable>> getAllProductsToCompany(Authentication authentication) {
+
+        return ResponseEntity.ok(produtoService.listProductToCompanyService(authentication));
     }
 
     @GetMapping("/{id}")
@@ -42,20 +51,16 @@ public class ProductController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-
-
     @PostMapping("/company/{companyId}")
-    public  ResponseEntity<ProductListResponse> createProduct(
+    public ResponseEntity<ProductListResponse> createProduct(
             @PathVariable Long companyId,
             @RequestBody Product product,
-            Authentication authentication
-    ) {
+            Authentication authentication) {
         String email = authentication.getName();
 
         // pegar user logado via Optional
         User user = userRepository.findUserByEmail(email)
-                .orElseThrow(() ->
-                        new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuário não encontrado"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuário não encontrado"));
 
         Long loggedCompanyId = user.getCompany().getId();
 
@@ -63,13 +68,11 @@ public class ProductController {
         if (!loggedCompanyId.equals(companyId)) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
-                    "Você não tem permissão para criar produtos nessa empresa"
-            );
+                    "Você não tem permissão para criar produtos nessa empresa");
         }
 
         Company company = companyRepository.findById(companyId)
-                .orElseThrow(() ->
-                        new ResponseStatusException(HttpStatus.NOT_FOUND, "Empresa não encontrada"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Empresa não encontrada"));
 
         product.setCompany(company);
 
@@ -81,14 +84,11 @@ public class ProductController {
                 savedProduct.getBarcode(),
                 "Produto criado com sucesso!"
 
-
         );
 
         return ResponseEntity.ok(response);
 
     }
-
-
 
     @PutMapping("/{id}")
     public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product productDetails) {
