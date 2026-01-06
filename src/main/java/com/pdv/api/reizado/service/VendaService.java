@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import com.pdv.api.reizado.components.VendaMapper;
 import com.pdv.api.reizado.dto.PixQrCodeCreateRequest;
 import com.pdv.api.reizado.dto.PixQrCodeCreateResponse;
+import com.pdv.api.reizado.dto.PixWebhookDTO;
 import com.pdv.api.reizado.dto.VendaDTO;
 import com.pdv.api.reizado.model.Venda;
 import com.pdv.api.reizado.repository.VendaRepository;
@@ -48,4 +49,32 @@ public class VendaService {
         }
         return repository.save(venda);
     }
+
+    public void atualizarStatusPagamento(PixWebhookDTO webhook) {
+        String pixId = webhook.getData().getPixQrCode().getId();
+        String status = webhook.getData().getPixQrCode().getStatus();
+
+        // Busca venda pelo pixId
+        Venda venda = repository.findByPixId(pixId)
+                .orElse(null);
+
+        if (venda == null) {
+            System.out.println("⚠️ Venda não encontrada para pixId: " + pixId);
+            return;
+        }
+
+        // Atualiza status
+        if ("PAID".equalsIgnoreCase(status)) {
+            venda.setStatus("PAID");
+        } else if ("REFUNDED".equalsIgnoreCase(status)) {
+            venda.setStatus("REFUNDED");
+        } else if ("FAILED".equalsIgnoreCase(status)) {
+            venda.setStatus("FAILED");
+        }
+
+        repository.save(venda);
+
+        System.out.println("✔️ Status da venda atualizado para: " + venda.getStatus());
+    }
+
 }
