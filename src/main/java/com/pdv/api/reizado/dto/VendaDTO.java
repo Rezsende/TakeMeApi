@@ -6,8 +6,10 @@ public record VendaDTO(
 
         Double valor,
         Integer qtd,
-        Double total,
+        double total,
         List<ApostaDTO> apostas,
-        ClienteDTO cliente) {
+        ClienteDTO cliente,
+        String status,
+        String pixId) {
 
 }

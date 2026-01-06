@@ -17,13 +17,15 @@ public class VendaMapper {
         venda.setValor(dto.valor());
         venda.setQtd(dto.qtd());
         venda.setTotal(dto.total());
+        venda.setStatus(dto.status());
+        venda.setPixId(dto.pixId());
 
         // Cliente
         Cliente cliente = new Cliente();
-        cliente.setNome(dto.cliente().nome());
-        cliente.setTelefone(dto.cliente().telefone());
+        cliente.setName(dto.cliente().name());
+        cliente.setCellphone(dto.cliente().cellphone());
         cliente.setEmail(dto.cliente().email());
-        cliente.setCpf(dto.cliente().cpf());
+        cliente.setTaxId(dto.cliente().taxId());
 
         venda.setCliente(cliente);
 

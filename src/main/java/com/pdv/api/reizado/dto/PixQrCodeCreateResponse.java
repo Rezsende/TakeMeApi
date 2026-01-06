@@ -10,12 +10,12 @@ public class PixQrCodeCreateResponse {
     @Data
     public static class DataResponse {
         private String id;
-        private double amount;
+        private Double amount;
         private String status;
         private boolean devMode;
         private String brCode;
         private String brCodeBase64;
-        private double platformFee;
+        private Double platformFee;
         private String createdAt;
         private String updatedAt;
         private String expiresAt;

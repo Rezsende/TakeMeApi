@@ -23,6 +23,8 @@ public class Venda {
     private Double valor;
     private Integer qtd;
     private Double total;
+    private String status;
+    private String pixId;
 
     @OneToMany(mappedBy = "venda", cascade = CascadeType.ALL)
     private List<Aposta> apostas;
