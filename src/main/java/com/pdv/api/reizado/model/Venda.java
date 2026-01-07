@@ -20,9 +20,9 @@ public class Venda {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Double valor;
+    private Long valor;
     private Integer qtd;
-    private Double total;
+    private Long total;
     private String status;
     private String pixId;
 

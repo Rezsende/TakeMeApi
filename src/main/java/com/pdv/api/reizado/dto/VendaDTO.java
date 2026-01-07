@@ -4,12 +4,12 @@ import java.util.List;
 
 public record VendaDTO(
 
-        Double valor,
-        Integer qtd,
-        double total,
-        List<ApostaDTO> apostas,
-        ClienteDTO cliente,
-        String status,
-        String pixId) {
+                Long valor,
+                Integer qtd,
+                Long total,
+                List<ApostaDTO> apostas,
+                ClienteDTO cliente,
+                String status,
+                String pixId) {
 
 }
