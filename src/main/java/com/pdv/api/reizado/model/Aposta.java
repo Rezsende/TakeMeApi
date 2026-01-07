@@ -2,6 +2,8 @@ package com.pdv.api.reizado.model;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -25,6 +27,7 @@ public class Aposta {
     private List<Integer> bolas;
 
     @ManyToOne
+    @JsonIgnore
     @JoinColumn(name = "venda_id")
     private Venda venda;
 

@@ -7,7 +7,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.pdv.api.reizado.dto.VendaDTO;
-import com.pdv.api.reizado.model.Venda;
+import com.pdv.api.reizado.dto.VendaResponseDTO;
+
 import com.pdv.api.reizado.service.VendaService;
 
 @RestController
@@ -21,8 +22,8 @@ public class VendaController {
     }
 
     @PostMapping
-    public ResponseEntity<Venda> criarVenda(@RequestBody VendaDTO dto) {
-        Venda vendaSalva = service.salvar(dto);
-        return ResponseEntity.ok(vendaSalva);
+    public ResponseEntity<VendaResponseDTO> criarVenda(@RequestBody VendaDTO dto) {
+        return ResponseEntity.ok(service.salvar(dto));
     }
+
 }

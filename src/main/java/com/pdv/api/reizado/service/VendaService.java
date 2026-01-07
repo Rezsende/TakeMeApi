@@ -7,6 +7,7 @@ import com.pdv.api.reizado.dto.PixQrCodeCreateRequest;
 import com.pdv.api.reizado.dto.PixQrCodeCreateResponse;
 import com.pdv.api.reizado.dto.PixWebhookDTO;
 import com.pdv.api.reizado.dto.VendaDTO;
+import com.pdv.api.reizado.dto.VendaResponseDTO;
 import com.pdv.api.reizado.model.Venda;
 import com.pdv.api.reizado.repository.VendaRepository;
 
@@ -23,7 +24,7 @@ public class VendaService {
         this.pixService = pixService;
     }
 
-    public Venda salvar(VendaDTO dto) {
+    public VendaResponseDTO salvar(VendaDTO dto) {
         PixQrCodeCreateRequest req = new PixQrCodeCreateRequest();
         req.setAmount(dto.total());
         req.setExpiresIn(3600);
@@ -46,8 +47,13 @@ public class VendaService {
         venda.setStatus("PENDING");
         if (response != null && response.getData() != null) {
             venda.setPixId(response.getData().getId());
+            venda.setBrCode(response.getData().getBrCode());
+            venda.setBrCodeBase64(response.getData().getBrCodeBase64());
         }
-        return repository.save(venda);
+
+        Venda saved = repository.save(venda);
+
+        return mapper.toResponse(saved);
     }
 
     public void atualizarStatusPagamento(PixWebhookDTO webhook) {

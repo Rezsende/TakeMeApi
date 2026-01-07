@@ -4,7 +4,10 @@ import java.util.List;
 
 import org.springframework.stereotype.Component;
 
+import com.pdv.api.reizado.dto.ApostaResponseDTO;
+import com.pdv.api.reizado.dto.ClienteResponseDTO;
 import com.pdv.api.reizado.dto.VendaDTO;
+import com.pdv.api.reizado.dto.VendaResponseDTO;
 import com.pdv.api.reizado.model.Aposta;
 import com.pdv.api.reizado.model.Cliente;
 import com.pdv.api.reizado.model.Venda;
@@ -40,5 +43,32 @@ public class VendaMapper {
         venda.setApostas(apostas);
 
         return venda;
+    }
+
+    public VendaResponseDTO toResponse(Venda venda) {
+        return new VendaResponseDTO(
+                venda.getId(),
+                venda.getValor(),
+                venda.getQtd(),
+                venda.getTotal(),
+                venda.getStatus(),
+                venda.getPixId(),
+                venda.getBrCode(),
+                venda.getBrCodeBase64(),
+
+                // Cliente
+                new ClienteResponseDTO(
+                        venda.getCliente().getId(),
+                        venda.getCliente().getName(),
+                        venda.getCliente().getCellphone(),
+                        venda.getCliente().getEmail(),
+                        venda.getCliente().getTaxId()),
+
+                // Apostas
+                venda.getApostas().stream()
+                        .map(ap -> new ApostaResponseDTO(
+                                ap.getId(),
+                                ap.getBolas()))
+                        .toList());
     }
 }

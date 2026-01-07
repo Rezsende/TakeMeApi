@@ -25,6 +25,8 @@ public class Venda {
     private Long total;
     private String status;
     private String pixId;
+    private String brCode;
+    private String brCodeBase64;
 
     @OneToMany(mappedBy = "venda", cascade = CascadeType.ALL)
     private List<Aposta> apostas;
