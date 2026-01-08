@@ -1,8 +1,10 @@
 package com.pdv.api.reizado.service;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.pdv.api.reizado.components.VendaMapper;
+import com.pdv.api.reizado.dto.FinalizarCompraPixResponse;
 import com.pdv.api.reizado.dto.PixQrCodeCreateRequest;
 import com.pdv.api.reizado.dto.PixQrCodeCreateResponse;
 import com.pdv.api.reizado.dto.PixWebhookDTO;
@@ -81,6 +83,18 @@ public class VendaService {
         repository.save(venda);
 
         System.out.println("✔️ Status da venda atualizado para: " + venda.getStatus());
+    }
+
+    public FinalizarCompraPixResponse finalizarCompraPix(String pixId) {
+        Venda venda = repository.findByPixId(pixId)
+                .orElse(null);
+
+        if (venda == null) {
+            System.out.println("Venda não encontrada para pixId: " + pixId);
+            return null;
+        }
+
+        return new FinalizarCompraPixResponse(venda.getBrCodeBase64(), venda.getBrCode());
     }
 
 }

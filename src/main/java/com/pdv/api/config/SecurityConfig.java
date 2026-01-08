@@ -42,6 +42,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/vendas").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/pix/criar").permitAll()
                         .requestMatchers(HttpMethod.POST, "/webhook/pix").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/vendas/finalizar/{pixId}").permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
