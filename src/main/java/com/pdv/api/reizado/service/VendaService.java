@@ -1,6 +1,5 @@
 package com.pdv.api.reizado.service;
 
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.pdv.api.reizado.components.VendaMapper;
