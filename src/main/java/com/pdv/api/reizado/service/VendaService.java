@@ -66,7 +66,7 @@ public class VendaService {
                 .orElse(null);
 
         if (venda == null) {
-            System.out.println("⚠️ Venda não encontrada para pixId: " + pixId);
+            System.out.println("Venda não encontrada para pixId: " + pixId);
             return;
         }
 
@@ -81,7 +81,7 @@ public class VendaService {
 
         repository.save(venda);
 
-        System.out.println("✔️ Status da venda atualizado para: " + venda.getStatus());
+        System.out.println("Status da venda atualizado para: " + venda.getStatus());
     }
 
     public FinalizarCompraPixResponse finalizarCompraPix(String pixId) {

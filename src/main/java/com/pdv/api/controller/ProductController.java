@@ -38,10 +38,28 @@ public class ProductController {
         this.produtoService = produtoService;
     }
 
+    // Esta rota Lista de produtos com usuario logado ja esta em uso no frontend
     @GetMapping("/products-to-company")
     public ResponseEntity<List<productListTable>> getAllProductsToCompany(Authentication authentication) {
 
         return ResponseEntity.ok(produtoService.listProductToCompanyService(authentication));
+    }
+
+    // Esta rota de criação de produtos com usuario logado ja esta em uso no
+    // frontend
+    @PostMapping("/create")
+    public ResponseEntity<ProductListResponse> createProduct(
+            @RequestBody Product product,
+            Authentication authentication) {
+        Product saved = produtoService.createProduct(product, authentication);
+
+        ProductListResponse response = new ProductListResponse(
+                saved.getId(),
+                saved.getName(),
+                saved.getBarcode(),
+                "Produto criado com sucesso!");
+
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/{id}")
@@ -49,45 +67,6 @@ public class ProductController {
         return productRepository.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
-    }
-
-    @PostMapping("/company/{companyId}")
-    public ResponseEntity<ProductListResponse> createProduct(
-            @PathVariable Long companyId,
-            @RequestBody Product product,
-            Authentication authentication) {
-        String email = authentication.getName();
-
-        // pegar user logado via Optional
-        User user = userRepository.findUserByEmail(email)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuário não encontrado"));
-
-        Long loggedCompanyId = user.getCompany().getId();
-
-        // impedir que usuário crie produto em outra empresa
-        if (!loggedCompanyId.equals(companyId)) {
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
-                    "Você não tem permissão para criar produtos nessa empresa");
-        }
-
-        Company company = companyRepository.findById(companyId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Empresa não encontrada"));
-
-        product.setCompany(company);
-
-        Product savedProduct = productRepository.save(product);
-
-        ProductListResponse response = new ProductListResponse(
-                savedProduct.getId(),
-                savedProduct.getName(),
-                savedProduct.getBarcode(),
-                "Produto criado com sucesso!"
-
-        );
-
-        return ResponseEntity.ok(response);
-
     }
 
     @PutMapping("/{id}")

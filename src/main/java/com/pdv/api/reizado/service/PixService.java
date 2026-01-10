@@ -1,12 +1,11 @@
 package com.pdv.api.reizado.service;
 
-import org.springframework.http.MediaType; // ✅ IMPORT NECESSÁRIO
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import com.pdv.api.reizado.dto.PixQrCodeCreateRequest;
 import com.pdv.api.reizado.dto.PixQrCodeCreateResponse;
-import com.pdv.api.reizado.model.Venda;
 
 import lombok.RequiredArgsConstructor;
 
