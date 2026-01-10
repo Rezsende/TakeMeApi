@@ -19,61 +19,85 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class ProdutoService {
 
-    private final ProductRepository productRepository;
-    private final CompanyService companyService;
-    private final UserRepository userRepository;
-    private final CompanyRepository companyRepository;
+        private final ProductRepository productRepository;
+        private final CompanyService companyService;
+        private final UserRepository userRepository;
+        private final CompanyRepository companyRepository;
 
-    public ProdutoService(ProductRepository productRepository, CompanyService companyService,
-            UserRepository userRepository, CompanyRepository companyRepository) {
-        this.productRepository = productRepository;
-        this.companyService = companyService;
-        this.userRepository = userRepository;
-        this.companyRepository = companyRepository;
-    }
+        public ProdutoService(ProductRepository productRepository, CompanyService companyService,
+                        UserRepository userRepository, CompanyRepository companyRepository) {
+                this.productRepository = productRepository;
+                this.companyService = companyService;
+                this.userRepository = userRepository;
+                this.companyRepository = companyRepository;
+        }
 
-    public List<productListTable> listProductToCompanyService(Authentication authentication) {
-        String email = authentication.getName();
-        CompanyResponseheader response = companyService.companyDataByUser(email);
+        public List<productListTable> listProductToCompanyService(Authentication authentication) {
+                String email = authentication.getName();
+                CompanyResponseheader response = companyService.companyDataByUser(email);
 
-        Long companyId = response.id();
+                Long companyId = response.id();
 
-        return productRepository.findByCompanyId(companyId).stream()
-                .map(product -> new productListTable(
-                        product.getId(),
-                        product.getName(),
-                        product.getPrice(),
-                        product.getPricePurchase(),
-                        product.getStock(),
-                        product.getCategory(),
-                        product.getBarcode(),
-                        product.getMaxDiscount(),
-                        product.getCompany().getId()))
-                .toList();
-    }
+                return productRepository.findByCompanyId(companyId).stream()
+                                .map(product -> new productListTable(
+                                                product.getId(),
+                                                product.getName(),
+                                                product.getPrice(),
+                                                product.getPricePurchase(),
+                                                product.getStock(),
+                                                product.getCategory(),
+                                                product.getBarcode(),
+                                                product.getMaxDiscount(),
+                                                product.getCompany().getId()))
+                                .toList();
+        }
 
-    public Product createProduct(Product product, Authentication authentication) {
+        public Product createProduct(Product product, Authentication authentication) {
 
-        // Pega email do usuário autenticado
-        String email = authentication.getName();
+                // Pega email do usuário autenticado
+                String email = authentication.getName();
 
-        User user = userRepository.findUserByEmail(email)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED, "Usuário não encontrado"));
+                User user = userRepository.findUserByEmail(email)
+                                .orElseThrow(() -> new ResponseStatusException(
+                                                HttpStatus.UNAUTHORIZED, "Usuário não encontrado"));
 
-        Long loggedCompanyId = user.getCompany().getId();
+                Long loggedCompanyId = user.getCompany().getId();
 
-        // Busca a empresa do usuário autenticado
-        Company company = companyRepository.findById(loggedCompanyId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Empresa não encontrada"));
+                // Busca a empresa do usuário autenticado
+                Company company = companyRepository.findById(loggedCompanyId)
+                                .orElseThrow(() -> new ResponseStatusException(
+                                                HttpStatus.NOT_FOUND,
+                                                "Empresa não encontrada"));
 
-        // Garante que o produto SEMPRE pertence à empresa do usuário
-        product.setCompany(company);
+                // Garante que o produto SEMPRE pertence à empresa do usuário
+                product.setCompany(company);
 
-        // Salva o produto
-        return productRepository.save(product);
-    }
+                // Salva o produto
+                return productRepository.save(product);
+        }
+
+        public Product getProductById(Long id, Authentication authentication) {
+
+                String email = authentication.getName();
+
+                User user = userRepository.findUserByEmail(email)
+                                .orElseThrow(() -> new ResponseStatusException(
+                                                HttpStatus.UNAUTHORIZED, "Usuário não encontrado"));
+
+                Long companyId = user.getCompany().getId();
+
+                Product product = productRepository.findById(id)
+                                .orElseThrow(() -> new ResponseStatusException(
+                                                HttpStatus.NOT_FOUND,
+                                                "Produto não encontrado"));
+
+                if (!product.getCompany().getId().equals(companyId)) {
+                        throw new ResponseStatusException(
+                                        HttpStatus.FORBIDDEN,
+                                        "Você não tem permissão para acessar este produto");
+                }
+
+                return product;
+        }
 
 }

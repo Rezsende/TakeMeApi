@@ -2,19 +2,15 @@ package com.pdv.api.controller;
 
 import com.pdv.api.dto.response.products.ProductListResponse;
 import com.pdv.api.dto.response.products.productListTable;
-import com.pdv.api.model.Company;
 import com.pdv.api.model.Product;
-import com.pdv.api.model.User;
 import com.pdv.api.repository.CompanyRepository;
 import com.pdv.api.repository.ProductRepository;
 import com.pdv.api.repository.UserRepository;
 import com.pdv.api.service.ProdutoService;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -63,10 +59,21 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Product> getProductById(@PathVariable Long id) {
-        return productRepository.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<productListTable> getProductById(@PathVariable Long id, Authentication authentication) {
+        Product product = produtoService.getProductById(id, authentication);
+
+        productListTable response = new productListTable(
+                product.getId(),
+                product.getName(),
+                product.getPrice(),
+                product.getPricePurchase(),
+                product.getStock(),
+                product.getCategory(),
+                product.getBarcode(),
+                product.getMaxDiscount(),
+                product.getCompany().getId());
+
+        return ResponseEntity.ok(response);
     }
 
     @PutMapping("/{id}")
