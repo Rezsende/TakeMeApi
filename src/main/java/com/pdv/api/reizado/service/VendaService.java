@@ -93,7 +93,7 @@ public class VendaService {
             return null;
         }
 
-        return new FinalizarCompraPixResponse(venda.getBrCodeBase64(), venda.getBrCode());
+        return new FinalizarCompraPixResponse(venda.getBrCodeBase64(), venda.getBrCode(), venda.getStatus());
     }
 
 }
