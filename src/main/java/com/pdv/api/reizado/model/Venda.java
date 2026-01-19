@@ -1,6 +1,10 @@
 package com.pdv.api.reizado.model;
 
+import java.time.LocalDateTime;
 import java.util.List;
+
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -27,6 +31,10 @@ public class Venda {
     private String pixId;
     private String brCode;
     private String brCodeBase64;
+    @CreationTimestamp
+    private LocalDateTime createdAt;
+    @UpdateTimestamp
+    private LocalDateTime updatedAt;
 
     @OneToMany(mappedBy = "venda", cascade = CascadeType.ALL)
     private List<Aposta> apostas;

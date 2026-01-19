@@ -13,13 +13,21 @@ public class CorsConfig {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
+                // registry.addMapping("/**")
+                // .allowedOrigins(
+                // "http://localhost:3000",
+                // "http://localhost:5173",
+                // "http://127.0.0.1:4040")
+                // .allowedMethods("*")
+                // .allowedHeaders("*")
+                // .allowCredentials(true);
+
                 registry.addMapping("/**")
-                        .allowedOrigins(
-                                "http://localhost:3000",
-                                "http://localhost:5173")
+                        .allowedOriginPatterns("*") // permite qualquer host
                         .allowedMethods("*")
                         .allowedHeaders("*")
                         .allowCredentials(true);
+
             }
         };
     }

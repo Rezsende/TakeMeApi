@@ -55,6 +55,8 @@ public class VendaMapper {
                 venda.getPixId(),
                 venda.getBrCode(),
                 venda.getBrCodeBase64(),
+                venda.getCreatedAt(),
+                venda.getUpdatedAt(),
 
                 // Cliente
                 new ClienteResponseDTO(

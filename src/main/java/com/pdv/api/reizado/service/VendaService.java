@@ -11,6 +11,9 @@ import com.pdv.api.reizado.dto.VendaDTO;
 import com.pdv.api.reizado.dto.VendaResponseDTO;
 import com.pdv.api.reizado.model.Venda;
 import com.pdv.api.reizado.repository.VendaRepository;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @Service
 public class VendaService {
@@ -50,6 +53,14 @@ public class VendaService {
             venda.setPixId(response.getData().getId());
             venda.setBrCode(response.getData().getBrCode());
             venda.setBrCodeBase64(response.getData().getBrCodeBase64());
+            venda.setCreatedAt(
+                    LocalDateTime.ofInstant(
+                            Instant.parse(response.getData().getCreatedAt()),
+                            ZoneId.systemDefault()));
+            venda.setUpdatedAt(
+                    LocalDateTime.ofInstant(
+                            Instant.parse(response.getData().getUpdatedAt()),
+                            ZoneId.systemDefault()));
         }
 
         Venda saved = repository.save(venda);
