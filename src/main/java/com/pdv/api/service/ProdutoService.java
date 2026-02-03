@@ -1,6 +1,7 @@
 package com.pdv.api.service;
 
 import com.pdv.api.dto.request.company.CompanyResponseheader;
+import com.pdv.api.dto.response.products.ProductResponsePDV;
 import com.pdv.api.dto.response.products.productListTable;
 import com.pdv.api.model.Company;
 import com.pdv.api.model.Product;
@@ -100,4 +101,40 @@ public class ProdutoService {
                 return product;
         }
 
+    public List<ProductResponsePDV> search(String query,Authentication authentication) {
+
+    String email = authentication.getName();
+    CompanyResponseheader userCompany = companyService.companyDataByUser(email);
+    Long companyId = userCompany.id();
+
+    // 1) Buscar por ID numérico
+    if (query.matches("\\d+") && query.length() < 10) {
+        Long id = Long.valueOf(query);
+
+        return productRepository.findByIdAndCompanyId(id, companyId)
+                .map(product -> List.of(
+                        new ProductResponsePDV(product)
+                ))
+                .orElse(List.of());
+    }
+
+    // 2) Buscar por código de barras (≥ 10 dígitos)
+    if (query.matches("\\d{10,}")) {
+        return productRepository.findByBarcodeAndCompanyId(query, companyId)
+                .map(product -> List.of(
+                        new ProductResponsePDV(product)
+                ))
+                .orElse(List.of());
+    }
+
+    // 3) Buscar por nome
+    return productRepository.findByNameContainingIgnoreCaseAndCompanyId(query, companyId)
+            .stream()
+            .map(product -> new ProductResponsePDV(product))
+            .toList();
+}
+
+
+
+        
 }

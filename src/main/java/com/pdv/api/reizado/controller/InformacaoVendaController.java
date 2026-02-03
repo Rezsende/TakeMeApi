@@ -19,7 +19,7 @@ public class InformacaoVendaController {
     }
 
     @GetMapping
-    public ResponseEntity<InformacoesVendaDTO> getInformacaoVenda() {
+    public ResponseEntity<?> getInformacaoVenda() {
         return informacaoVendaService.getInformacoesVenda();
     }
 

@@ -1,6 +1,7 @@
 package com.pdv.api.controller;
 
 import com.pdv.api.dto.response.products.ProductListResponse;
+import com.pdv.api.dto.response.products.ProductResponsePDV;
 import com.pdv.api.dto.response.products.productListTable;
 import com.pdv.api.model.Product;
 import com.pdv.api.repository.CompanyRepository;
@@ -99,4 +100,13 @@ public class ProductController {
         }
         return ResponseEntity.notFound().build();
     }
+
+
+@GetMapping("/search")
+public ResponseEntity<List<ProductResponsePDV>> search(@RequestParam String query, Authentication authentication) {
+    List<ProductResponsePDV> result = produtoService.search(query,authentication);
+    return ResponseEntity.ok(result);
+}
+
+    
 }

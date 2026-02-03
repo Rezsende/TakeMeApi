@@ -34,6 +34,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/payment-methods/**").hasRole("ADMIN")
                         .requestMatchers("/api/sales/**").hasAnyRole("MASTER", "ADMIN")
                         .requestMatchers("/api/products/**").hasAnyRole("USER", "MASTER", "ADMIN")
+                        .requestMatchers("/api/products/search/{id}").hasAnyRole("USER", "MASTER", "ADMIN")
                         .requestMatchers("/api/company/{id}").hasAnyRole("USER", "MASTER", "ADMIN")
                         .requestMatchers("/api/company/me").hasAnyRole("USER", "MASTER", "ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
