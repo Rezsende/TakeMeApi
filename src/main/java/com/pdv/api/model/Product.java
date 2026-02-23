@@ -7,6 +7,8 @@ import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "products")
 @Data
@@ -24,6 +26,9 @@ public class Product {
     @Column(nullable = false)
     private BigDecimal price;
 
+    @Column(name = "price_purchase")
+    private BigDecimal pricePurchase;
+
     private String category;
 
     private Integer stock;
@@ -32,4 +37,8 @@ public class Product {
 
     @Column(name = "max_discount")
     private BigDecimal maxDiscount;
+
+    @ManyToOne
+    @JoinColumn(name = "company_id")
+    private Company company;
 }

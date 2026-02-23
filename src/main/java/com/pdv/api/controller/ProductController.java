@@ -1,9 +1,16 @@
 package com.pdv.api.controller;
 
+import com.pdv.api.dto.response.products.ProductListResponse;
+import com.pdv.api.dto.response.products.ProductResponsePDV;
+import com.pdv.api.dto.response.products.productListTable;
 import com.pdv.api.model.Product;
+import com.pdv.api.repository.CompanyRepository;
 import com.pdv.api.repository.ProductRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.pdv.api.repository.UserRepository;
+import com.pdv.api.service.ProdutoService;
+
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -12,24 +19,62 @@ import java.util.List;
 @RequestMapping("/api/products")
 public class ProductController {
 
-    @Autowired
-    private ProductRepository productRepository;
+    private final ProductRepository productRepository;
+    private final CompanyRepository companyRepository;
+    private final UserRepository userRepository;
+    private final ProdutoService produtoService;
 
-    @GetMapping
-    public List<Product> getAllProducts() {
-        return productRepository.findAll();
+    public ProductController(
+            ProdutoService produtoService,
+            ProductRepository productRepository,
+            CompanyRepository companyRepository,
+            UserRepository userRepository) {
+        this.productRepository = productRepository;
+        this.companyRepository = companyRepository;
+        this.userRepository = userRepository;
+        this.produtoService = produtoService;
+    }
+
+    // Esta rota Lista de produtos com usuario logado ja esta em uso no frontend
+    @GetMapping("/products-to-company")
+    public ResponseEntity<List<productListTable>> getAllProductsToCompany(Authentication authentication) {
+
+        return ResponseEntity.ok(produtoService.listProductToCompanyService(authentication));
+    }
+
+    // Esta rota de criação de produtos com usuario logado ja esta em uso no
+    // frontend
+    @PostMapping("/create")
+    public ResponseEntity<ProductListResponse> createProduct(
+            @RequestBody Product product,
+            Authentication authentication) {
+        Product saved = produtoService.createProduct(product, authentication);
+
+        ProductListResponse response = new ProductListResponse(
+                saved.getId(),
+                saved.getName(),
+                saved.getBarcode(),
+                "Produto criado com sucesso!");
+
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Product> getProductById(@PathVariable Long id) {
-        return productRepository.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
-    }
+    public ResponseEntity<productListTable> getProductById(@PathVariable Long id, Authentication authentication) {
+        Product product = produtoService.getProductById(id, authentication);
 
-    @PostMapping
-    public Product createProduct(@RequestBody Product product) {
-        return productRepository.save(product);
+        productListTable response = new productListTable(
+                product.getId(),
+                product.getName(),
+                product.getPrice(),
+                product.getPricePurchase(),
+                product.getStock(),
+                product.getCategory(),
+                product.getBarcode(),
+                product.getMaxDiscount(),
+                product.getCompany().getId());
+
+        return ResponseEntity.ok(response);
     }
 
     @PutMapping("/{id}")
@@ -55,4 +100,13 @@ public class ProductController {
         }
         return ResponseEntity.notFound().build();
     }
+
+
+@GetMapping("/search")
+public ResponseEntity<List<ProductResponsePDV>> search(@RequestParam String query, Authentication authentication) {
+    List<ProductResponsePDV> result = produtoService.search(query,authentication);
+    return ResponseEntity.ok(result);
+}
+
+    
 }
