@@ -1,0 +1,7 @@
+
+
+    ALTER TABLE venda
+    ALTER COLUMN createdAt TYPE TIMESTAMP;
+
+ALTER TABLE venda
+    ALTER COLUMN updatedAt TYPE TIMESTAMP;

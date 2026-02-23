@@ -1,17 +1,9 @@
 package com.pdv.api.model;
 
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.Table;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
@@ -45,6 +37,10 @@ public class User implements UserDetails {
     public String getPassword() {
         return this.password;
     }
+
+    @ManyToOne
+    @JoinColumn(name = "company_id")   // FK no banco
+    private Company company;
 
     @Override
     public String getUsername() {
