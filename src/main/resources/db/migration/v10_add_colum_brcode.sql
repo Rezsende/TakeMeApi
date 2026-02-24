@@ -1,5 +1,0 @@
-ALTER TABLE venda
-ADD COLUMN br_code VARCHAR(255);
-
-ALTER TABLE venda
-ADD COLUMN br_code_base64 VARCHAR(255);

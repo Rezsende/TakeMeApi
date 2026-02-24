@@ -1,5 +1,0 @@
-ALTER TABLE venda
-    ALTER COLUMN br_code TYPE TEXT;
-
-ALTER TABLE venda
-    ALTER COLUMN br_code_base64 TYPE TEXT;
