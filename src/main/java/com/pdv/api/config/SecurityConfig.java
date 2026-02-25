@@ -27,7 +27,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         return http
                 .csrf(csrf -> csrf.disable())
-                .cors(cors -> cors.configure(http))
+                .cors().and()
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize -> authorize
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
@@ -39,7 +39,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/company/me").hasAnyRole("USER", "MASTER", "ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/company/create").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/company/create").hasRole("MASTER")
                         .requestMatchers(HttpMethod.POST, "/api/vendas").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/pix/criar").permitAll()
                         .requestMatchers(HttpMethod.POST, "/webhook/pix").permitAll()
