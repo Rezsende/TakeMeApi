@@ -19,7 +19,6 @@ public class User implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String name;
     private String email;
     private String password;
@@ -38,14 +37,20 @@ public class User implements UserDetails {
         return this.password;
     }
 
-    @ManyToOne
-    @JoinColumn(name = "company_id")   // FK no banco
-    private Company company;
+    // @ManyToOne
+    // @JoinColumn(name = "company_id") // FK no banco
+    // private Company company;
 
     @Override
     public String getUsername() {
         return this.email;
     }
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private DriverProfile driverProfile;
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private RiderProfile riderProfile;
 
     @Override
     public boolean isAccountNonExpired() {

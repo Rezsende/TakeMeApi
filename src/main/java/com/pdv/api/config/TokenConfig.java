@@ -18,17 +18,17 @@ public class TokenConfig {
             throw new RuntimeException("Usuário não encontrado.");
         }
 
-        if (user.getCompany() == null) {
-            throw new RuntimeException("Usuário não possui empresa associada.");
-        }
+        // if (user.getCompany() == null) {
+        // throw new RuntimeException("Usuário não possui empresa associada.");
+        // }
 
-        if (user.getCompany().getId() == null) {
-            throw new RuntimeException("Empresa do usuário não possui ID.");
-        }
+        // if (user.getCompany().getId() == null) {
+        // throw new RuntimeException("Empresa do usuário não possui ID.");
+        // }
         Algorithm algorithm = Algorithm.HMAC256(secret);
         return JWT.create()
                 .withClaim("userId", user.getId())
-                .withClaim("company_id", user.getCompany().getId())
+                // .withClaim("company_id", user.getCompany().getId())
                 .withSubject(user.getEmail())
                 .withClaim("roles", user.getRoles().stream().map(Role::getName).toList())
                 .withExpiresAt(Instant.now().plusSeconds(86400))

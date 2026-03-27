@@ -1,10 +1,12 @@
 package com.pdv.api.controller;
 
 import com.pdv.api.config.TokenConfig;
-import com.pdv.api.dto.request.LoginRequest;
-import com.pdv.api.dto.request.ResgisteUserRequest;
-import com.pdv.api.dto.response.LoginResponse;
-import com.pdv.api.dto.response.RegisterUserResponse;
+import com.pdv.api.dto.LoginRequest;
+import com.pdv.api.dto.LoginResponse;
+import com.pdv.api.dto.RegisterUserResponse;
+import com.pdv.api.dto.ResgisteUserRequest;
+import com.pdv.api.model.DriverProfile;
+import com.pdv.api.model.RiderProfile;
 import com.pdv.api.model.Role;
 import com.pdv.api.model.User;
 import com.pdv.api.repository.RoleRepository;
@@ -61,6 +63,21 @@ public class AuthController {
         newUser.setPassword(passwordEncoder.encode(request.password()));
         newUser.setEmail(request.email());
         newUser.setRoles(userRoles);
+
+        // Initialize profiles based on roles
+        for (Role role : userRoles) {
+            String roleName = role.getName().toUpperCase();
+            if (roleName.equals("DRIVER")) {
+                DriverProfile driverProfile = new DriverProfile();
+                driverProfile.setUser(newUser);
+                newUser.setDriverProfile(driverProfile);
+            } else if (roleName.equals("RIDER")) {
+                RiderProfile riderProfile = new RiderProfile();
+                riderProfile.setUser(newUser);
+                newUser.setRiderProfile(riderProfile);
+            }
+        }
+
         userRepository.save(newUser);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new RegisterUserResponse(newUser.getName(), newUser.getEmail()));
