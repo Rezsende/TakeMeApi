@@ -13,10 +13,10 @@
     </parent>
 
     <groupId>com.pdv</groupId>
-    <artifactId>api</artifactId>
+    <artifactId>takeme-api</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>pdv-api</name>
-    <description>PDV Commercial API</description>
+    <name>takeme-api</name>
+    <description>TakeMe API Service</description>
 
     <properties>
         <java.version>25</java.version>
